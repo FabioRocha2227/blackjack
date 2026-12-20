@@ -29,7 +29,7 @@ export default function LeaderboardScreen({ onBack }) {
   }
 
   return (
-    <div className="menu-screen">
+    <div className="menu-screen menu-screen--leaderboard">
       <header className="table-header">
         <h1 className="game-title">Top 10 Leaderboard</h1>
         <p className="game-subtitle">
@@ -71,7 +71,7 @@ export default function LeaderboardScreen({ onBack }) {
       <nav className="menu-buttons">
         <button onClick={onBack}>Back to Menu</button>
         {ranked.length > 0 && (
-          <button className="secondary" onClick={handleClear}>
+          <button className="secondary menu-danger" onClick={handleClear}>
             Clear Leaderboard
           </button>
         )}

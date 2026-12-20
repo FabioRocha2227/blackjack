@@ -71,7 +71,11 @@ function handleClosePopup() {
     <div className="table-container">
       <div className="header-controls">
           <button className="menu-button" onClick={handleOpenPopup} aria-label="Back to menu">
-            <span className="header-button-icon" aria-hidden="true">←</span>
+            <span className="header-button-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+            </span>
             <span className="header-button-text">Menu</span>
           </button>
           <ConfirmationPopup
@@ -90,7 +94,11 @@ function handleClosePopup() {
               aria-label={showStrategy ? "Hide strategy" : "Show strategy"}
               aria-pressed={showStrategy}
             >
-              <span className="header-button-icon" aria-hidden="true">▤</span>
+              <span className="header-button-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 5h16v14H4zM8 9h8M8 13h5" />
+                </svg>
+              </span>
               <span className="header-button-text">
                 {showStrategy ? "Hide Strategy ▲" : "Show Strategy ▼"}
               </span>
@@ -122,6 +130,7 @@ function handleClosePopup() {
           handBets={game.handBets}
           doubled={game.doubled}       
           handDoubled={game.handDoubled}
+          playerName={profile?.name}
         />
       </div>
       

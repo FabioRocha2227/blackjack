@@ -23,9 +23,11 @@ function PlayerArea({
   handBets,
   doubled,
   handDoubled,
+  playerName,
 }) {
   return (
     <div className={`player-area ${splitActive ? "player-area--split" : ""}`}>
+      <p className="seat-label">{playerName || "Your hand"}</p>
       {!splitActive ? (
         <>
           <Hand

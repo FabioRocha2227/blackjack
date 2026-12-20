@@ -4,7 +4,8 @@ import { memo } from "react";
 
 function DealerArea({ dealer, dealerRevealed }) {
   return (
-    <div className="dealer-area">
+    <div className="dealer-area" aria-label="Dealer hand">
+      <p className="seat-label">Dealer</p>
       <Hand
         cards={dealer}
         hiddenIndexes={!dealerRevealed ? [1] : []}

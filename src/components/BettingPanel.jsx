@@ -41,7 +41,6 @@ export default function BettingPanel({ chips, lastBet, onDeal }) {
   return (
     <form className="betting-panel" onSubmit={handleDeal}>
       <p className="chips-readout">Chips: {chips}</p>
-      <ChipStack  className="chip-stack" amount={chips} size="sm" />
 
       <div className="chip-presets">
         {CHIP_PRESETS.map(amount => (
@@ -57,24 +56,26 @@ export default function BettingPanel({ chips, lastBet, onDeal }) {
             <span className="chip-preset__label">{amount}</span>
           </button>
         ))}
-        <button type="button" className="secondary" onClick={() => setBetInput("0")}>
+        <button
+          type="button"
+          className="secondary"
+          onClick={() => setBetInput("0")}
+          aria-label="Clear selected bet"
+        >
           Clear
         </button>
       </div>
 
-      <label className="form-field">
-        <span>Bet amount</span>
-        <input
-          type="number"
-          value={betInput}
-          readOnly
-          min={MIN_BET}
-          max={chips}
-          step={5}
-        />
-      </label>
-      <div className="bet-preview" aria-live="polite">
-        <ChipStack amount={betValue} size="sm" />
+      <div className="bet-preview" role="status" aria-live="polite" aria-atomic="true">
+        <div className="bet-preview__copy">
+          <span>Current bet</span>
+          <strong>{betValue} chips</strong>
+        </div>
+        <div className="bet-preview__pile" aria-hidden="true">
+          {betValue > 0
+            ? <ChipStack amount={betValue} size="md" />
+            : <span className="bet-preview__empty">Choose chips above</span>}
+        </div>
       </div>
 
       <button type="submit" disabled={!isValid}>
