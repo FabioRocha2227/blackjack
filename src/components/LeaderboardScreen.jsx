@@ -56,7 +56,7 @@ export default function LeaderboardScreen({ onBack }) {
                 {topRanked.map((entry, i) => (
                   <tr key={i}>
                     <td>{i + 1}</td>
-                    <td>{entry.name}</td>
+                    <td><bdi>{entry.name}</bdi></td>
                     <td>{entry.startingChips}</td>
                     <td className={entry.netProfitLoss >= 0 ? "positive" : "negative"}>
                       {formatSigned(entry.netProfitLoss)}
@@ -72,7 +72,7 @@ export default function LeaderboardScreen({ onBack }) {
               <li key={i}>
                 <div className="leaderboard-mobile-heading">
                   <span>{i + 1}</span>
-                  <strong>{entry.name}</strong>
+                  <strong><bdi>{entry.name}</bdi></strong>
                 </div>
                 <dl className="leaderboard-mobile-stats">
                   <div>

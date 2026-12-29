@@ -1,9 +1,13 @@
 import { useRef, useState } from "react";
 import AccessibleDialog from "./AccessibleDialog.jsx";
+import {
+    isValidStartingChips,
+    MAX_STARTING_CHIPS,
+    MIN_STARTING_CHIPS,
+    STARTING_CHIP_STEP,
+} from "../utils/chipRules.js";
 
 const DEFAULT_CHIPS = 500;
-const MIN_CHIPS = 50;
-const CHIP_STEP = 50;
 const MAX_NAME_LENGTH = 20;
 
 export default function GameDialog({ onStart, onCancel }) {
@@ -14,14 +18,13 @@ export default function GameDialog({ onStart, onCancel }) {
     const trimmedName = name.trim();
     const chipsValue = Number(chips);
     const isNameValid = trimmedName.length > 0 && trimmedName.length <= MAX_NAME_LENGTH;
-    const isChipsValid =
-        Number.isInteger(chipsValue) && chipsValue >= MIN_CHIPS && chipsValue % CHIP_STEP === 0;
+    const isChipsValid = isValidStartingChips(chipsValue);
     const isValid = isNameValid && isChipsValid;
 
     function handleSubmit(e) {
         e.preventDefault();
         if (!isValid) return;
-        onStart({name: trimmedName, chips: Math.floor(chipsValue)});
+        onStart({name: trimmedName, chips: chipsValue});
     }
 
     return(
@@ -38,13 +41,14 @@ export default function GameDialog({ onStart, onCancel }) {
                     <label className="form-field">
                         <span>Player name</span>
                         <input
-                        required
-                        type="text"
-                        value={name}
-                        onChange={e => setName(e.target.value)}
-                        maxLength={MAX_NAME_LENGTH}
-                        placeholder="Enter your name"
-                        aria-describedby="player-name-hint"
+                            required
+                            type="text"
+                            value={name}
+                            onChange={e => setName(e.target.value)}
+                            maxLength={MAX_NAME_LENGTH}
+                            placeholder="Enter your name"
+                            aria-describedby="player-name-hint"
+                            dir="auto"
                         />
                         <small id="player-name-hint">Required, up to {MAX_NAME_LENGTH} characters.</small>
                     </label>
@@ -52,16 +56,19 @@ export default function GameDialog({ onStart, onCancel }) {
                     <label className="form-field">
                         <span>Starting chips</span>
                         <input
-                        required
-                        type="number"
-                        value={chips}
-                        onChange={e => setChips(e.target.value)}
-                        min={MIN_CHIPS}
-                        step={CHIP_STEP}
-                        inputMode = "numeric"
-                        aria-describedby="starting-chips-hint"
+                            required
+                            type="number"
+                            value={chips}
+                            onChange={e => setChips(e.target.value)}
+                            min={MIN_STARTING_CHIPS}
+                            max={MAX_STARTING_CHIPS}
+                            step={STARTING_CHIP_STEP}
+                            inputMode="numeric"
+                            aria-describedby="starting-chips-hint"
                         />
-                        <small id="starting-chips-hint">Minimum {MIN_CHIPS}, in increments of {CHIP_STEP}.</small>
+                        <small id="starting-chips-hint">
+                            {MIN_STARTING_CHIPS}–{MAX_STARTING_CHIPS.toLocaleString("en-US")} chips, in increments of {STARTING_CHIP_STEP}.
+                        </small>
                     </label>
 
                     <div className = "popup-actions">

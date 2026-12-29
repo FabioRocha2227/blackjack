@@ -20,6 +20,14 @@ export function shuffleDeck(deck) {
     return deck;
 }
 
+export function drawFromShoe(deck) {
+    const shoe = deck.length > 0 ? [...deck] : shuffleDeck(buildDeck());
+    const card = shoe.pop();
+
+    if (!card) throw new Error("Cannot draw from an empty shoe.");
+    return { card, deck: shoe };
+}
+
 export function handValue(cards){
     let total = 0;
     let aces = 0;

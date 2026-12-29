@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { buildDeck, shuffleDeck, handValue } from "../utils/deck.js";
+import { buildDeck, drawFromShoe, shuffleDeck, handValue } from "../utils/deck.js";
 import { canDouble } from "../utils/doubleRules.js";
 import { canSplitHand } from "../utils/splitRules.js";
 
@@ -45,8 +45,16 @@ export function useBlackjack(initialChips = 500) {
     // Uncomment the next line to force a double test hand.
     //const playerHand = [{ rank: "8", suit: "Spades" }, { rank: "3", suit: "Diamonds" }];
 
-    const playerHand = [newDeck.pop(), newDeck.pop()];
-    const dealerHand = [newDeck.pop(), newDeck.pop()];
+    const playerFirst = drawFromShoe(newDeck);
+    newDeck = playerFirst.deck;
+    const playerSecond = drawFromShoe(newDeck);
+    newDeck = playerSecond.deck;
+    const dealerFirst = drawFromShoe(newDeck);
+    newDeck = dealerFirst.deck;
+    const dealerSecond = drawFromShoe(newDeck);
+    newDeck = dealerSecond.deck;
+    const playerHand = [playerFirst.card, playerSecond.card];
+    const dealerHand = [dealerFirst.card, dealerSecond.card];
 
     setDeck(newDeck);
     setPlayer(playerHand);
@@ -66,6 +74,7 @@ export function useBlackjack(initialChips = 500) {
     const dealerTotal = handValue(dealerHand);
 
     if (playerTotal === 21) {
+      setAwaitingPlayerInput(false);
       setDealerRevealed(true);
 
       if (dealerTotal === 21) {
@@ -87,12 +96,11 @@ export function useBlackjack(initialChips = 500) {
   }
   
   async function playerHit() {
-    if (handValue(player) >= 21) return;
+    if (!gameStarted || !awaitingPlayerInput || handValue(player) >= 21) return;
 
     setAwaitingPlayerInput(false);
 
-    const newDeck = [...deck];
-    const newCard = newDeck.pop();
+    const { card: newCard, deck: newDeck } = drawFromShoe(deck);
     const newPlayerHand = [...player, newCard];
 
     setDeck(newDeck);
@@ -114,6 +122,7 @@ export function useBlackjack(initialChips = 500) {
   }
 
   async function playerStand(wager = bet, hand = player) {
+    if (!gameStarted || !awaitingPlayerInput) return;
     setAwaitingPlayerInput(false);
 
     let newDeck = [...deck];
@@ -122,11 +131,11 @@ export function useBlackjack(initialChips = 500) {
     setDealerRevealed(true);
     await new Promise(resolve => setTimeout(resolve, 1000));
 
-    while (handValue(dealerHand) < 17 && newDeck.length > 0) {
-      const newCard = newDeck.pop();
+    while (handValue(dealerHand) < 17) {
+      const { card: newCard, deck: remainingDeck } = drawFromShoe(newDeck);
+      newDeck = remainingDeck;
       dealerHand.push(newCard);
       setDealer([...dealerHand]);
-          setDealer([...dealerHand]);
       setDeck([...newDeck]);
       await new Promise(resolve => setTimeout(resolve, 800));
     }
@@ -165,14 +174,14 @@ export function useBlackjack(initialChips = 500) {
   }
 
   async function playerDouble() {
-    if (!gameStarted || !canDouble(player)) return;
+    if (!gameStarted || !awaitingPlayerInput || !canDouble(player)) return;
     if (chips < bet) {
       setMessage("Not enough chips to double down!");
       return;
     }
 
-    let newDeck = [...deck];
-    const newCard = newDeck.pop();
+    setAwaitingPlayerInput(false);
+    const { card: newCard, deck: newDeck } = drawFromShoe(deck);
     const newPlayerHand = [...player, newCard];
 
     // deduct the additional wager immediately
@@ -199,7 +208,8 @@ export function useBlackjack(initialChips = 500) {
   }
 
   async function playerSurrender() {
-    if (!gameStarted || splitActive) return;
+    if (!gameStarted || !awaitingPlayerInput || splitActive || player.length !== 2) return;
+    setAwaitingPlayerInput(false);
     // give back half the original wager
     const half = Math.floor(bet / 2);
     setChips((c) => c + half);
@@ -211,7 +221,7 @@ export function useBlackjack(initialChips = 500) {
   }
 
   async function playerSplit() {
-    if (!canSplitHand(player)) return;
+    if (!gameStarted || !awaitingPlayerInput || splitActive || !canSplitHand(player)) return;
     if (chips < bet) {
       setMessage("Not enough chips to split!");
       return;
@@ -221,9 +231,13 @@ export function useBlackjack(initialChips = 500) {
     // deduct the additional wager for the second hand
     setChips((c) => c - bet);
 
-    const newDeck = [...deck];
-    const firstHand = [player[0], newDeck.pop()];
-    const secondHand = [player[1], newDeck.pop()];
+    let newDeck = [...deck];
+    const firstDraw = drawFromShoe(newDeck);
+    newDeck = firstDraw.deck;
+    const secondDraw = drawFromShoe(newDeck);
+    newDeck = secondDraw.deck;
+    const firstHand = [player[0], firstDraw.card];
+    const secondHand = [player[1], secondDraw.card];
 
     setSplitActive(true);
     setDeck(newDeck);
@@ -238,10 +252,18 @@ export function useBlackjack(initialChips = 500) {
   }
 
   async function playerHitSplit(index) {
+    if (
+      !gameStarted ||
+      !awaitingPlayerInput ||
+      !splitActive ||
+      index !== activeHandIndex ||
+      index < 0 ||
+      index >= playerHands.length
+    ) return;
+
     setAwaitingPlayerInput(false);
 
-    const newDeck = [...deck];
-    const newCard = newDeck.pop();
+    const { card: newCard, deck: newDeck } = drawFromShoe(deck);
  
     const newHands = [...playerHands];
     newHands[index] = [...newHands[index], newCard];
@@ -266,6 +288,15 @@ export function useBlackjack(initialChips = 500) {
 
 
   async function playerStandSplit(index) {
+    if (
+      !gameStarted ||
+      !awaitingPlayerInput ||
+      !splitActive ||
+      index !== activeHandIndex ||
+      index < 0 ||
+      index >= playerHands.length
+    ) return;
+
     setAwaitingPlayerInput(false);
     setMessage(`Hand ${index + 1} stands.`);
     await new Promise(res => setTimeout(res, 400));
@@ -274,7 +305,15 @@ export function useBlackjack(initialChips = 500) {
 
 
   async function playerDoubleSplit(index) {
-    if (!canDouble(playerHands[index])) return;
+    if (
+      !gameStarted ||
+      !awaitingPlayerInput ||
+      !splitActive ||
+      index !== activeHandIndex ||
+      index < 0 ||
+      index >= playerHands.length ||
+      !canDouble(playerHands[index])
+    ) return;
     if (chips < handBets[index]) {
       setMessage("Not enough chips to double down!");
       return;
@@ -293,8 +332,7 @@ export function useBlackjack(initialChips = 500) {
     newHandDoubled[index] = true;
     setHandDoubled(newHandDoubled);
 
-    const newDeck = [...deck];
-    const newCard = newDeck.pop();
+    const { card: newCard, deck: newDeck } = drawFromShoe(deck);
  
     const newHands = [...playerHands];
     newHands[index] = [...newHands[index], newCard];
@@ -336,7 +374,9 @@ export function useBlackjack(initialChips = 500) {
 
     while (handValue(dealerHand) < 17) {
       await new Promise(res => setTimeout(res, 600));
-      dealerHand.push(newDeck.pop());
+      const { card, deck: remainingDeck } = drawFromShoe(newDeck);
+      newDeck = remainingDeck;
+      dealerHand.push(card);
       setDealer([...dealerHand]);
     }
 

@@ -179,11 +179,23 @@
   box-shadow: none;
 }
 
-.menu-buttons button:hover,
-.betting-panel button:hover,
-.controls button:hover,
-.popup button:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .menu-buttons button:hover,
+  .betting-panel button:hover,
+  .controls button:hover,
+  .popup button:hover {
+    transform: translateY(-2px);
+  }
+
+  .menu-buttons button.secondary:hover {
+    border-color: rgba(234, 217, 159, 0.42);
+    background: rgba(244, 237, 218, 0.1);
+  }
+
+  .menu-buttons button.menu-danger:hover {
+    border-color: rgba(220, 135, 135, 0.62);
+    background: rgba(132, 44, 49, 0.16);
+  }
 }
 
 .menu-buttons button:active,
@@ -194,19 +206,9 @@
   transform: scale(0.98);
 }
 
-.menu-buttons button.secondary:hover {
-  border-color: rgba(234, 217, 159, 0.42);
-  background: rgba(244, 237, 218, 0.1);
-}
-
 .menu-buttons button.menu-danger {
   border-color: rgba(220, 135, 135, 0.34);
   color: #e4b7b7;
-}
-
-.menu-buttons button.menu-danger:hover {
-  border-color: rgba(220, 135, 135, 0.62);
-  background: rgba(132, 44, 49, 0.16);
 }
 
 button:focus-visible,
@@ -997,6 +999,69 @@ input:focus-visible {
     width: min(340px, calc(100vw - 24px));
     max-width: none;
     padding: 10px 12px;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 979px) {
+  .menu-screen--leaderboard {
+    grid-template-areas:
+      "heading"
+      "table"
+      "actions";
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 18px;
+    overflow-y: auto;
+    padding: clamp(32px, 5vw, 52px);
+    scrollbar-width: thin;
+    scrollbar-color: var(--brass) transparent;
+  }
+
+  .menu-screen--leaderboard::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .menu-screen--leaderboard::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .menu-screen--leaderboard::-webkit-scrollbar-thumb {
+    border: 2px solid rgba(4, 18, 12, 0.5);
+    border-radius: 999px;
+    background: var(--brass);
+  }
+
+  .menu-screen--leaderboard > .table-header {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .menu-screen--leaderboard .game-title {
+    width: 100%;
+    min-width: 0;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1;
+  }
+
+  .menu-screen--leaderboard .leaderboard-table-wrap {
+    display: none;
+  }
+
+  .menu-screen--leaderboard .leaderboard-mobile-list {
+    grid-area: table;
+    display: block;
+    justify-self: center;
+    width: 100%;
+    max-width: 520px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .menu-screen--leaderboard > .menu-buttons {
+    grid-area: actions;
+    justify-self: center;
+    align-self: start;
   }
 }
 

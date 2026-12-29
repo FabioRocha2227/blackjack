@@ -27,7 +27,7 @@ function PlayerArea({
 }) {
   return (
     <div className={`player-area ${splitActive ? "player-area--split" : ""}`}>
-      <p className="seat-label">{playerName || "Your hand"}</p>
+      <p className="seat-label" dir="auto"><bdi>{playerName || "Your hand"}</bdi></p>
       {!splitActive ? (
         <>
           <Hand

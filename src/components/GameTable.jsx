@@ -125,7 +125,7 @@ function handleClosePopup() {
 
           {profile && (
             <p className="game-subtitle game-subtitle--chips">
-              {profile.name} · {game.chips} chips
+              <bdi>{profile.name}</bdi> · {game.chips} chips
               <ChipStack amount={game.chips} size="xs" />
             </p>
           )}
