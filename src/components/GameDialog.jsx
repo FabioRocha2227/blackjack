@@ -20,7 +20,7 @@ export default function GameDialog({onStart, onCancel}) {
     }
 
     return(
-        <div className = "popup-overlay">
+        <div className = "popup-overlay popup-overlay--new-game">
             <div className = "popup">
                 <h2>New Game</h2>
 
@@ -33,7 +33,6 @@ export default function GameDialog({onStart, onCancel}) {
                         onChange={e => setName(e.target.value)}
                         maxLength={MAX_NAME_LENGTH}
                         placeholder="Enter your name"
-                        autoFocus
                         />
                     </label>
 
