@@ -39,7 +39,7 @@ function ActionButton({ action, children, onClick, primary = false, ariaLabel })
   return (
     <button
       type="button"
-      className={`control-button ${primary ? "control-button--primary" : ""}`}
+      className={`control-button control-button--${action}${primary ? " control-button--primary" : ""}`}
       onClick={() => onClick()}
       aria-label={ariaLabel}
     >

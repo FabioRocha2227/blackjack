@@ -32,16 +32,18 @@ export default function ResultPopup({ show, message, onPlayAgain, onRepeatBet, r
       returnFocusRef={returnFocusRef}
       onEscape={() => setMinimized(true)}
     >
-      <div className="popup">
-        <button
-          className="popup-minimize"
-          onClick={() => setMinimized(true)}
-          aria-label="Minimize to view your hand"
-          title="Minimize to view your hand"
-        >
-          &minus;
-        </button>
-        <h2 id="round-result-title" ref={titleRef} tabIndex={-1}>{message}</h2>
+      <div className="popup popup--result">
+        <div className="popup-heading">
+          <h2 id="round-result-title" ref={titleRef} tabIndex={-1}>{message}</h2>
+          <button
+            className="popup-minimize"
+            onClick={() => setMinimized(true)}
+            aria-label="Minimize to view your hand"
+            title="Minimize to view your hand"
+          >
+            &minus;
+          </button>
+        </div>
         <div className="popup-buttons">
           <button onClick={onRepeatBet}>Repeat Bet</button>
           <button onClick={onPlayAgain}>New bet</button>

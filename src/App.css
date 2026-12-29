@@ -6,6 +6,12 @@
   --ivory-muted: rgba(244, 237, 218, 0.68);
   --brass: #c9a85a;
   --brass-light: #ead99f;
+  --jade: #a7dfbf;
+  --positive: #a7dfb4;
+  --negative: #f0a9a9;
+  --danger-ink: #f0c4c0;
+  --danger-line: rgba(220, 135, 135, 0.58);
+  --danger-surface: rgba(132, 44, 49, 0.22);
   --line: rgba(234, 217, 159, 0.18);
 }
 
@@ -21,6 +27,7 @@
   border: 1px solid var(--line);
   border-radius: 22px;
   background:
+    radial-gradient(ellipse at 12% 0%, rgba(65, 145, 98, 0.12), transparent 42%),
     radial-gradient(ellipse at 50% 115%, rgba(201, 168, 90, 0.09), transparent 38%),
     linear-gradient(145deg, var(--felt) 0%, var(--felt-deep) 100%);
   box-shadow:
@@ -193,8 +200,8 @@
   }
 
   .menu-buttons button.menu-danger:hover {
-    border-color: rgba(220, 135, 135, 0.62);
-    background: rgba(132, 44, 49, 0.16);
+    border-color: var(--danger-line);
+    background: var(--danger-surface);
   }
 }
 
@@ -208,7 +215,7 @@
 
 .menu-buttons button.menu-danger {
   border-color: rgba(220, 135, 135, 0.34);
-  color: #e4b7b7;
+  color: var(--danger-ink);
 }
 
 button:focus-visible,
@@ -277,7 +284,7 @@ input:focus-visible {
   border: 1px solid rgba(234, 217, 159, 0.2);
   border-radius: 50%;
   background:
-    radial-gradient(ellipse at 50% 50%, rgba(32, 93, 63, 0.34), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, rgba(46, 125, 83, 0.38), transparent 70%),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 5px);
   box-shadow:
     inset 0 0 0 7px rgba(201, 168, 90, 0.035),
@@ -467,6 +474,23 @@ input:focus-visible {
   border-color: var(--brass);
   background: var(--brass-light);
   color: var(--ink);
+}
+
+.controls button.control-button--double {
+  border-color: rgba(201, 168, 90, 0.52);
+  color: var(--brass-light);
+}
+
+.controls button.control-button--split {
+  border-color: rgba(135, 209, 174, 0.48);
+  background: rgba(30, 93, 63, 0.24);
+  color: var(--jade);
+}
+
+.controls button.control-button--surrender {
+  border-color: var(--danger-line);
+  background: var(--danger-surface);
+  color: var(--danger-ink);
 }
 
 .control-button svg {
@@ -697,14 +721,16 @@ input:focus-visible {
 .split-hand {
   flex: 1 1 0;
   min-width: 0;
-  border-top: 1px solid transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
   padding: 8px 8px 2px;
   text-align: center;
   opacity: 0.68;
 }
 
 .split-hand.active-hand {
-  border-top-color: var(--brass);
+  border-color: rgba(135, 209, 174, 0.42);
+  background: linear-gradient(160deg, rgba(30, 93, 63, 0.28), rgba(11, 42, 29, 0.12));
   opacity: 1;
 }
 
@@ -718,7 +744,7 @@ input:focus-visible {
 }
 
 .split-hand__status {
-  color: var(--brass-light);
+  color: var(--jade);
   font-weight: 800;
 }
 
@@ -778,9 +804,34 @@ input:focus-visible {
 
 .popup h2 {
   margin: 0 0 22px;
+  color: var(--brass-light);
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.45rem, 4vw, 2.15rem);
   line-height: 1.05;
+}
+
+.popup--result {
+  border-color: rgba(234, 217, 159, 0.38);
+  background: linear-gradient(145deg, #194a34, #0b2a1d);
+}
+
+.popup--result .popup-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.popup--result .popup-heading h2 {
+  min-width: 0;
+  margin: 0;
+}
+
+.popup--result .popup-minimize {
+  position: static;
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .popup h2:focus-visible {
@@ -899,8 +950,8 @@ input:focus-visible {
   color: var(--ivory);
 }
 
-.leaderboard-table td.positive { color: #9dd3aa; }
-.leaderboard-table td.negative { color: #dca2a2; }
+.leaderboard-table td.positive { color: var(--positive); }
+.leaderboard-table td.negative { color: var(--negative); }
 
 .leaderboard-mobile-list {
   display: none;
@@ -947,8 +998,8 @@ input:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.leaderboard-mobile-stats dd.positive { color: #9dd3aa; }
-.leaderboard-mobile-stats dd.negative { color: #dca2a2; }
+.leaderboard-mobile-stats dd.positive { color: var(--positive); }
+.leaderboard-mobile-stats dd.negative { color: var(--negative); }
 
 .strategy-sidebar {
   position: fixed;
