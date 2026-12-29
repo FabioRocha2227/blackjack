@@ -314,7 +314,7 @@ input:focus-visible {
   z-index: 2;
   margin: 0 0 8px;
   color: rgba(234, 217, 159, 0.72);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -656,7 +656,7 @@ input:focus-visible {
 .chip-stack__count,
 .chip-stack__remainder {
   color: var(--brass-light);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
 }
 
 .hand-bet {
@@ -671,7 +671,7 @@ input:focus-visible {
 
 .hand-bet__amount {
   color: var(--brass-light);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -781,6 +781,11 @@ input:focus-visible {
   line-height: 1.05;
 }
 
+.popup h2:focus-visible {
+  outline: 2px solid var(--brass-light);
+  outline-offset: 4px;
+}
+
 .new-game-form,
 .popup-buttons,
 .popup-actions {
@@ -797,6 +802,12 @@ input:focus-visible {
   color: var(--ivory-muted);
   text-align: left;
   font-size: 0.82rem;
+}
+
+.new-game-form .form-field small {
+  grid-column: 2;
+  color: var(--ivory-muted);
+  font-size: 0.75rem;
 }
 
 .popup-actions,
@@ -889,6 +900,54 @@ input:focus-visible {
 .leaderboard-table td.positive { color: #9dd3aa; }
 .leaderboard-table td.negative { color: #dca2a2; }
 
+.leaderboard-mobile-list {
+  display: none;
+}
+
+.leaderboard-mobile-list > li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(234, 217, 159, 0.08);
+}
+
+.leaderboard-mobile-heading {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  color: var(--ivory);
+}
+
+.leaderboard-mobile-heading > span {
+  color: var(--brass-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.leaderboard-mobile-heading strong {
+  overflow-wrap: anywhere;
+}
+
+.leaderboard-mobile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 0 32px;
+}
+
+.leaderboard-mobile-stats dt {
+  color: var(--ivory-muted);
+  font-size: 0.7rem;
+}
+
+.leaderboard-mobile-stats dd {
+  margin: 2px 0 0;
+  color: var(--ivory);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.leaderboard-mobile-stats dd.positive { color: #9dd3aa; }
+.leaderboard-mobile-stats dd.negative { color: #dca2a2; }
+
 .strategy-sidebar {
   position: fixed;
   right: 20px;
@@ -944,11 +1003,23 @@ input:focus-visible {
 @media (max-width: 720px) {
   .menu-screen,
   .table-container {
-    width: calc(100vw - 14px);
-    height: calc(var(--app-height) - 14px);
+    width: auto;
+    height: calc(
+      var(--app-height) -
+      max(7px, env(safe-area-inset-top, 0px)) -
+      max(7px, env(safe-area-inset-bottom, 0px))
+    );
     max-height: none;
-    margin: 7px auto;
+    margin:
+      max(7px, env(safe-area-inset-top, 0px))
+      max(7px, env(safe-area-inset-right, 0px))
+      max(7px, env(safe-area-inset-bottom, 0px))
+      max(7px, env(safe-area-inset-left, 0px));
     border-radius: 14px;
+  }
+
+  .table-container {
+    overflow-y: auto;
   }
 
   .menu-screen {
@@ -965,8 +1036,26 @@ input:focus-visible {
       "table"
       "actions";
     grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    gap: 22px;
+    align-content: start;
+    gap: 14px;
+    overflow-y: auto;
+    padding: 18px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--brass) transparent;
+  }
+
+  .menu-screen--leaderboard::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .menu-screen--leaderboard::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .menu-screen--leaderboard::-webkit-scrollbar-thumb {
+    border: 2px solid rgba(4, 18, 12, 0.5);
+    border-radius: 999px;
+    background: var(--brass);
   }
 
   .menu-screen--leaderboard > .table-header {
@@ -1092,7 +1181,7 @@ input:focus-visible {
   }
 
   .hand-bet__amount {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
   }
 
   .betting-panel {
@@ -1151,14 +1240,40 @@ input:focus-visible {
     gap: 6px;
   }
 
-  .leaderboard-table-wrap {
-    justify-self: center;
+  .new-game-form .form-field small {
+    grid-column: 1;
   }
 
-  .leaderboard-table th,
-  .leaderboard-table td {
-    padding: 9px 5px;
+  .leaderboard-table-wrap {
+    display: none;
   }
+
+  .leaderboard-mobile-list {
+    grid-area: table;
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .split-hand__title,
+  .split-hand__status {
+    font-size: 0.7rem;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
@@ -1170,9 +1285,18 @@ input:focus-visible {
   .menu-screen,
   .table-container {
     height: auto;
-    min-height: calc(var(--app-height) - 16px);
+    min-height: calc(
+      var(--app-height) -
+      max(8px, env(safe-area-inset-top, 0px)) -
+      max(8px, env(safe-area-inset-bottom, 0px))
+    );
     max-height: none;
-    margin: 8px auto;
+    width: auto;
+    margin:
+      max(8px, env(safe-area-inset-top, 0px))
+      max(8px, env(safe-area-inset-right, 0px))
+      max(8px, env(safe-area-inset-bottom, 0px))
+      max(8px, env(safe-area-inset-left, 0px));
     overflow: visible;
   }
 
@@ -1206,7 +1330,7 @@ input:focus-visible {
 
   .seat-label {
     margin-bottom: 4px;
-    font-size: 0.6rem;
+    font-size: 0.7rem;
   }
 
   .player-area .seat-label {

@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import AccessibleDialog from "./AccessibleDialog.jsx";
 
-export default function ResultPopup({ show, message, onPlayAgain, onRepeatBet }) {
+export default function ResultPopup({ show, message, onPlayAgain, onRepeatBet, returnFocusRef }) {
   const [minimized, setMinimized] = useState(false);
+  const titleRef = useRef(null);
 
   // Whenever a new result comes in, make sure it shows in full (don't carry
   // a minimized state over from a previous round).
@@ -24,7 +26,12 @@ export default function ResultPopup({ show, message, onPlayAgain, onRepeatBet })
   }
 
   return (
-    <div className="popup-overlay">
+    <AccessibleDialog
+      labelledBy="round-result-title"
+      initialFocusRef={titleRef}
+      returnFocusRef={returnFocusRef}
+      onEscape={() => setMinimized(true)}
+    >
       <div className="popup">
         <button
           className="popup-minimize"
@@ -34,12 +41,12 @@ export default function ResultPopup({ show, message, onPlayAgain, onRepeatBet })
         >
           &minus;
         </button>
-        <h2>{message}</h2>
+        <h2 id="round-result-title" ref={titleRef} tabIndex={-1}>{message}</h2>
         <div className="popup-buttons">
           <button onClick={onRepeatBet}>Repeat Bet</button>
           <button onClick={onPlayAgain}>New bet</button>
         </div>
       </div>
-    </div>
+    </AccessibleDialog>
   );
 }

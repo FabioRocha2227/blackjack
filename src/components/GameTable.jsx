@@ -8,11 +8,12 @@ import BettingPanel from "./BettingPanel.jsx";
 import StrategySidebar from "./StrategySidebar.jsx";
 import ChipStack from "./ChipsStack.jsx";
 import { saveLeaderboardEntry } from "../utils/leaderboard.js";
+import { handValue } from "../utils/deck.js";
 import { useEffect, useRef, useState } from "react";
 
 
 
-export default function GameTable({ profile, onExit }) {
+export default function GameTable({ profile, onExit, titleRef }) {
   const game = useBlackjack(profile?.chips ?? 0);
   const [showStrategy, setShowStrategy] = useState(false);
   const [showMyPopup, setShowMyPopup] = useState(false);
@@ -28,6 +29,19 @@ function handleClosePopup() {
 
   const savedRef = useRef(false);
   const isGameOver = game.chips <= 0 && !game.gameStarted && !game.showPopup;
+  const activePlayerHand = game.splitActive
+    ? game.playerHands[game.activeHandIndex] ?? []
+    : game.player;
+  const latestPlayerCard = activePlayerHand[activePlayerHand.length - 1];
+  const handAnnouncement =
+    game.awaitingPlayerInput && latestPlayerCard
+      ? `${game.splitActive ? `Hand ${game.activeHandIndex + 1}` : profile?.name ?? "Your hand"}: ${latestPlayerCard.rank} of ${latestPlayerCard.suit}. Total ${handValue(activePlayerHand)}.`
+      : "";
+  const gameAnnouncement = game.showPopup
+    ? ""
+    : game.splitActive && game.message
+      ? `${game.message} ${handAnnouncement}`
+      : handAnnouncement;
 
   //auto save when player runs oout of chips
 
@@ -106,7 +120,7 @@ function handleClosePopup() {
           )}
       </div>  
       <header className="table-header table-header--game">
-          <h1 className="game-title">♠ Blackjack</h1>
+          <h1 ref={titleRef} tabIndex={-1} className="game-title">♠ Blackjack</h1>
           <p className="table-rule">Dealer hits on 16</p>
 
           {profile && (
@@ -116,6 +130,10 @@ function handleClosePopup() {
             </p>
           )}
       </header>
+
+      <p className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
+        {gameAnnouncement}
+      </p>
 
       <div className="table-hands">
         <DealerArea dealer={game.dealer} dealerRevealed={game.dealerRevealed} />
@@ -179,7 +197,13 @@ function handleClosePopup() {
       />
       </div>
 
-      <ResultPopup show={game.showPopup} message={game.message} onPlayAgain={game.playAgain} onRepeatBet={game.repeatBet} />
+      <ResultPopup
+        show={game.showPopup}
+        message={game.message}
+        onPlayAgain={game.playAgain}
+        onRepeatBet={game.repeatBet}
+        returnFocusRef={titleRef}
+      />
     </div>
   );
 }

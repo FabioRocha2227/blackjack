@@ -40,11 +40,7 @@ body {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    #06130d;
-  background-size: 24px 24px;
+  background: #06130d;
   color: inherit;
 }
 

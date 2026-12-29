@@ -40,32 +40,60 @@ export default function LeaderboardScreen({ onBack }) {
       </header>
 
       {topRanked.length > 0 && (
-        <div className="leaderboard-table-wrap">
-          <table className="leaderboard-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Name</th>
-                <th>Start</th>
-                <th>Net</th>
-                <th>Time</th>
-              </tr>
-            </thead>
-            <tbody>
-              {topRanked.map((entry, i) => (
-                <tr key={i}>
-                  <td>{i + 1}</td>
-                  <td>{entry.name}</td>
-                  <td>{entry.startingChips}</td>
-                  <td className={entry.netProfitLoss >= 0 ? "positive" : "negative"}>
-                    {formatSigned(entry.netProfitLoss)}
-                  </td>
-                  <td>{formatDuration(entry.durationMs)}</td>
+        <>
+          <div className="leaderboard-table-wrap">
+            <table className="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Start</th>
+                  <th>Net</th>
+                  <th>Time</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {topRanked.map((entry, i) => (
+                  <tr key={i}>
+                    <td>{i + 1}</td>
+                    <td>{entry.name}</td>
+                    <td>{entry.startingChips}</td>
+                    <td className={entry.netProfitLoss >= 0 ? "positive" : "negative"}>
+                      {formatSigned(entry.netProfitLoss)}
+                    </td>
+                    <td>{formatDuration(entry.durationMs)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ol className="leaderboard-mobile-list">
+            {topRanked.map((entry, i) => (
+              <li key={i}>
+                <div className="leaderboard-mobile-heading">
+                  <span>{i + 1}</span>
+                  <strong>{entry.name}</strong>
+                </div>
+                <dl className="leaderboard-mobile-stats">
+                  <div>
+                    <dt>Start</dt>
+                    <dd>{entry.startingChips}</dd>
+                  </div>
+                  <div>
+                    <dt>Net</dt>
+                    <dd className={entry.netProfitLoss >= 0 ? "positive" : "negative"}>
+                      {formatSigned(entry.netProfitLoss)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Time</dt>
+                    <dd>{formatDuration(entry.durationMs)}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ol>
+        </>
       )}
 
       <nav className="menu-buttons">

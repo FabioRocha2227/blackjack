@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MainMenu from "./components/MainMenu.jsx";
 import NewGameDialog from "./components/GameDialog.jsx";
 import LeaderboardScreen from "./components/LeaderboardScreen.jsx";
@@ -16,6 +16,17 @@ const SCREEN = {
 export default function App() {
   const [screen, setScreen] = useState(SCREEN.MENU);
   const [profile, setProfile] = useState(null); // { name, chips }
+  const menuPlayRef = useRef(null);
+  const gameTitleRef = useRef(null);
+  const previousScreenRef = useRef(screen);
+
+  useEffect(() => {
+    if (previousScreenRef.current !== screen) {
+      if (screen === SCREEN.MENU) menuPlayRef.current?.focus({ preventScroll: true });
+      if (screen === SCREEN.GAME) gameTitleRef.current?.focus({ preventScroll: true });
+    }
+    previousScreenRef.current = screen;
+  }, [screen]);
 
   function handleStartGame({ name, chips }) {
     setProfile({ name, chips, startedAt: Date.now() });
@@ -37,6 +48,7 @@ export default function App() {
     <>
       {screen === SCREEN.MENU && (
         <MainMenu
+          playButtonRef={menuPlayRef}
           onPlay={() => setScreen(SCREEN.NEW_GAME)}
           onLeaderboard={() => setScreen(SCREEN.LEADERBOARD)}
           onQuit={handleQuit}
@@ -44,7 +56,10 @@ export default function App() {
       )}
 
       {screen === SCREEN.NEW_GAME && (
-        <NewGameDialog onStart={handleStartGame} onCancel={() => setScreen(SCREEN.MENU)} />
+        <NewGameDialog
+          onStart={handleStartGame}
+          onCancel={() => setScreen(SCREEN.MENU)}
+        />
       )}
 
       {screen === SCREEN.LEADERBOARD && (
@@ -52,7 +67,7 @@ export default function App() {
       )}
 
       {screen === SCREEN.GAME && (
-        <GameTable profile={profile} onExit={() => setScreen(SCREEN.MENU)} />
+        <GameTable profile={profile} onExit={() => setScreen(SCREEN.MENU)} titleRef={gameTitleRef} />
       )}
     </>
   );
